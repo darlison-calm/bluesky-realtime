@@ -1,0 +1,7 @@
+[project]
+name = "bluesky-tracking"
+version = "0.1.0"
+description = "Building something without AI so my brain doesn't shrink."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
