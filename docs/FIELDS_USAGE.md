@@ -10,7 +10,7 @@ Toda mensagem tem duas chaves no nível de cima:
 
 | Campo | Tipo | Exemplo | Significado |
 |---|---|---|---|
-| `$type` | str | `network.bsky.jetstream.subscribeEvents#commit` | Tipo do evento |
+| `$type` | str | `message` | Tipo da mensagem do stream |
 | `payload` | dict | | Os dados do evento |
 
 ## Campos de `payload`
@@ -19,7 +19,7 @@ Toda mensagem tem duas chaves no nível de cima:
 
 | Campo | Tipo | `create` | `delete` | Significado |
 |---|---|---|---|---|
-| `$type` | str | 100% | 100% | Tipo do evento (igual ao do envelope) |
+| `$type` | str | 100% | 100% | Tipo do evento: `network.bsky.jetstream.subscribeEvents#commit` |
 | `operation` | str | 100% | 100% | `create`, `update` ou `delete` |
 | `collection` | str | 100% | 100% | Sempre `app.bsky.feed.post`, por causa da assinatura |
 | `did` | str | 100% | 100% | Identificador da conta que publicou |
