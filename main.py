@@ -1,6 +1,6 @@
 import asyncio
 import json
-from time import sleep
+from datetime import UTC, datetime
 
 import websockets
 
@@ -11,26 +11,20 @@ def main():
       "wss://jetstream.us-east.bsky.network/xrpc/network.bsky.jetstream.subscribeEvents"
       "?collections=app.bsky.feed.post&kinds=commit"
     )
-
+    # Um arquivo novo por gravação, com a data e a hora (UTC) no nome
+    FILE = f"data_sample/events_{datetime.now(UTC):%Y-%m-%dT%H%MZ}.jsonl"
     async def listen():
-        counter = 1
+        counter = 20000
         async with websockets.connect(URI) as ws:
-            async for frame in ws:
-                event = json.loads(frame)["payload"]
-                if event["operation"] != "delete" :
-                    event_seq = event["seq"]   ## número sequencial do stream
-                    event_did_account  = event["did"] ## Id da conta que publicou
-                    event_rkey = event["rkey"] ##  chave do registro
-                    event_text = event["record"]["text"]
-                    event_date2 = event["record"]["createdAt"]
-                    event_date3 = event["witnessedAt"]
-                    post_link = f"https://bsky.app/profile/{event_did_account}/post/{event_rkey}"
-                    print(post_link)
-                    event_lang = event["record"].get("langs")
-                    print(event_lang)
+            with open(FILE, "a", encoding="utf-8") as f:
+                async for frame in ws:
+                    message = json.loads(frame)
+                    f.write(json.dumps(message, ensure_ascii=False) + "\n")
                     counter = counter - 1
+                    print(counter)
                     if (counter == 0):
                         break
+                f.flush()
     asyncio.run(listen())
 
 if __name__ == "__main__":
