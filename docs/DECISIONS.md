@@ -116,9 +116,9 @@ A new decision goes to the end of the file. If a decision changes, do not delete
 - **Date:** 2026-12-07
 - **Context:** the program must read messages from the live connection or from a `.jsonl` file.
 - **Choice:**
-  1. One function for each source (`read_from_wb` and `read_from_file`). Both are `async` generators and deliver one message at a time.
+  1. One function for each source (`read_from_ws` and `read_from_file`). Both are `async` generators and deliver one message at a time.
   2. One processing function (`process_message`), outside the sources.
-  3. A single loop (`run_source`) connects the source to the processing.
+  3. A single loop in `main` connects the source to the processing.
   4. The command line selects the source with `sys.argv`: with a file path, the program reads the file; without an argument, it connects live.
 - **Reason:**
   1. The processing code stays in one place.
