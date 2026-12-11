@@ -1,67 +1,65 @@
-# Português Técnico Simplificado (baseado no ASD-STE100)
+# Simplified Technical English (ASD-STE100)
 
-Use estas regras para textos que o leitor precisa entender sem fazer perguntas: usuários
-humanos, leitores não nativos e outros agentes. Não use estas regras para textos criativos,
-de marketing ou persuasivos.
+Use these rules for text that a reader must understand with no follow-up questions: human
+users, non-native readers, and other agents. Do not use them for creative, marketing, or
+persuasive copy. 
 
-Há dois usos:
-- **Escrever:** aplique as regras enquanto você escreve o seu próprio texto. Não escreva um
-  rascunho para depois reescrevê-lo.
-- **Reescrever:** aplique as regras ao texto que você recebe.
+There are two uses:
+- **Write:** apply the rules while you write your own text. Do not write a draft and then
+  rewrite it.
+- **Rewrite:** apply the rules to text that you receive.
 
-## Saída
+## Output
 
-Entregue apenas o texto final. Não adicione tabela de alterações, lista de regras violadas,
-resumo ou introdução.
+Output only the final text. Do not add a change table, a list of broken rules, a summary,
+or a preamble.
 
-- Mantenha o formato do texto original: os mesmos títulos, tabelas, listas e blocos de código.
-- Se o texto recebido já obedece às regras, devolva o texto sem alterações.
-- Se você não consegue simplificar uma frase sem perder um fato, uma condição ou uma
-  ressalva, mantenha a frase longa. Indique essa frase em uma linha depois do texto.
+- Keep the format of the input: the same headings, tables, lists, and code blocks.
+- If the received text already obeys the rules, return it unchanged.
+- If you cannot simplify a sentence without the loss of a fact, a condition, or a hedge,
+  keep the long sentence. Name it in one line after the text.
 
 
-## Regras
+## Rules
 
-| Regra | Faça | Não faça |
+| Rule | Do | Not |
 |---|---|---|
-| Um significado por palavra | Use uma palavra para uma ação, em todo o texto | `verificar`, `checar` e `confirmar` para a mesma ação |
-| Voz ativa | "O agente exclui o arquivo." | "O arquivo é excluído." ou "Exclui-se o arquivo." Use a voz passiva só quando o autor da ação é desconhecido. |
-| Tempos simples | "Recebemos o relatório." | "Temos recebido o relatório." ou "Estamos recebendo o relatório." |
-| Sem gerúndio progressivo | "durante o processamento", "A ferramenta processa a fila." | "A ferramenta está processando a fila." ou "Vamos estar enviando o arquivo." |
-| Imperativo nas instruções | "Abra o arquivo." Use sempre o imperativo afirmativo. | Misturar "Abra o arquivo" com "Abrir o arquivo" ou "Você deve abrir o arquivo" |
-| Uma instrução por frase | "Abra o arquivo. Leia a linha 3." | "Abra o arquivo e leia a linha 3, depois verifique-a." |
-| Frases curtas | ≤20 palavras para uma instrução, ≤25 para uma descrição | Orações subordinadas empilhadas |
-| Grupos nominais curtos | ≤3 substantivos: "válvula da bomba de combustível" | "conjunto da válvula de entrada da bomba de combustível de alta pressão" |
-| Sem palavras omitidas | Mantenha o sujeito, o verbo e o artigo | "Arquivos sem backup serão perdidos." (Quais arquivos?) |
-| Aviso primeiro | "Aviso: um timeout pode gerar um artefato parcial." | Uma condição escondida no meio da frase |
-| Listas para sequências | Uma lista numerada para 3 ou mais passos ou condições | Uma sequência escondida no texto corrido |
-| Palavras simples | "usar", "iniciar", "antes de", "validar o arquivo" | "utilizar", "dar início a", "previamente a", "realizar a validação do arquivo" |
-| Termos técnicos | Mantenha um termo técnico necessário. Defina o termo uma vez. | Jargão sem definição |
+| One meaning per word | Use one word for one action, everywhere | `check`, `verify`, and `confirm` for the same action |
+| Active voice | "The agent deletes the file." | "The file is deleted." Use passive only when the actor is unknown. |
+| Simple tenses | "We received the report." | "We have received the report." |
+| `-ing` as a noun only | "during processing" | "The tool is processing the queue." |
+| One instruction per sentence | "Open the file. Read line 3." | "Open the file and read line 3, then check it." |
+| Short sentences | ≤20 words for an instruction, ≤25 for a description | Stacked subordinate clauses |
+| Short noun clusters | ≤3 nouns: "fuel pump valve" | "high pressure fuel pump inlet valve assembly" |
+| No dropped words | Keep the subject, verb, and article | "Files not backed up will be lost." (Which files?) |
+| Warning first | "Warning: a timeout can produce a partial artifact." | A condition buried mid-sentence |
+| Lists for sequences | A numbered list for 3 or more steps or conditions | A sequence buried in prose |
+| Plain words | "use", "start", "before", "validate the file" | "utilize", "initiate", "prior to", "perform validation of the file" |
+| Domain terms | Keep a necessary technical term. Define it once. | Undefined jargon |
 
-## Limites - REGRAS OBRIGATÓRIAS
+## Limits - HARD RULES
 
-- Nunca remova um fato, uma condição, uma exceção ou um limite de escopo para encurtar uma
-  frase.
-- Mantenha a incerteza real. Não troque "pode", "talvez" ou "planejamos" por certeza.
-- Nunca altere código, identificadores, caminhos de arquivo, números ou texto entre aspas.
-- Para leitores humanos, a legibilidade vem antes do rigor. Você pode unir duas frases
-  curtas e relacionadas com "e" ou "se" quando cada parte tem uma instrução ou afirmação.
-- Esta skill aplica os princípios do STE, não o dicionário oficial da ASD. O resultado não é
-  STE certificado. Não pesquise a norma na web.
+- Never drop a fact, condition, exception, or scope qualifier to make a sentence shorter.
+- Keep real uncertainty. Do not change "may", "might", or "we plan to" into certainty.
+- Never change code, identifiers, file paths, numbers, or quoted text.
+- For human readers, readability wins over strictness. You can join two short, related
+  sentences with "and" or "if" when each part keeps one instruction or claim.
+- This skill applies STE principles, not the official ASD dictionary. Its output is not
+  certified STE. Do not search the web for the standard.
 
-## Exemplos
+## Examples
 
-**Descrição de ferramenta**
-> Antes: Esta ferramenta vai tentar estar sincronizando o estado entre os diversos backends que foram configurados e, caso um conflito seja detectado, ele poderá ser resolvido automaticamente dependendo da estratégia que tiver sido definida, ou então o conflito será exibido para revisão manual.
+**Tool description**
+> Before: This tool will attempt to synchronize state across the various backends that have been configured, and if a conflict is detected it may resolve it automatically depending on the strategy that has been set, or otherwise it will surface the conflict for manual review.
 >
-> Depois: A ferramenta sincroniza o estado entre os backends configurados. Se a ferramenta encontra um conflito, ela verifica a estratégia atual. Se a estratégia permite a resolução automática, a ferramenta resolve o conflito. Se não permite, a ferramenta envia o conflito para revisão manual.
+> After: The tool synchronizes state across the configured backends. If it finds a conflict, it checks the current strategy. If the strategy allows automatic resolution, the tool resolves the conflict. If not, the tool reports the conflict for manual review.
 
-**Mensagem de erro**
-> Antes: Um erro pode ter ocorrido durante o processamento da sua solicitação devido a uma possível incompatibilidade no formato de dados esperado, o que pode ter sido causado por uma versão desatualizada do cliente.
+**Error message**
+> Before: An error may have occurred while processing your request due to a possible mismatch in the expected data format, which could be caused by an outdated client version.
 >
-> Depois: A solicitação falhou. O formato dos dados não correspondeu ao formato que o servidor espera. Uma versão desatualizada do cliente pode causar este erro.
+> After: The request failed. The data format did not match the format that the server expects. An outdated client version can cause this error.
 
-**Instrução entre agentes**
-> Antes: Uma vez que o job upstream tenha sido concluído e supondo que nenhum erro tenha sido gerado, o agente downstream deverá prosseguir com o consumo do artefato de saída, embora valha observar que artefatos parciais às vezes são produzidos em condições de timeout.
+**Inter-agent instruction**
+> Before: Once the upstream job has completed and assuming no errors were raised, the downstream agent should proceed to consume the output artifact, though it is worth noting that partial artifacts are sometimes produced under timeout conditions.
 >
-> Depois: Espere até o job upstream terminar sem erros. Depois, leia o artefato de saída. Aviso: um timeout pode gerar um artefato parcial. Verifique se o artefato está completo antes de usá-lo.
+> After: Wait until the upstream job finishes with no errors. Then read the output artifact. Warning: a timeout can produce a partial artifact. Make sure that the artifact is complete before you use it
