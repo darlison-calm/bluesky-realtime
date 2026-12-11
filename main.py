@@ -29,7 +29,7 @@ def process_message(message):
     langs = record.get("langs")
     print(post_link, langs)
 
-async def read_from_wb(uri):
+async def read_from_ws(uri):
     async with websockets.connect(uri) as ws:
         async for frame in ws:
             message = json.loads(frame)
@@ -41,16 +41,13 @@ async def read_from_file(file_path):
             message = json.loads(line)
             yield message
 
-async def run_source(source):
-   async for message in source:
-       process_message(message)
-
 async def main():
-    if (len(sys.argv) > 1):
-        file_path = sys.argv[1]
-        await run_source(read_from_file(file_path))
+    if len(sys.argv) > 1:
+        source = read_from_file(sys.argv[1])
     else:
-        await run_source(read_from_wb(URI))
+        source = read_from_ws(URI)
+    async for message in source:
+        process_message(message)
 
 if __name__ == "__main__":
     asyncio.run(main())
