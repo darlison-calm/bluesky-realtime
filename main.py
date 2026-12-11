@@ -29,14 +29,14 @@ def process_message(message):
     langs = record.get("langs")
     print(post_link, langs)
 
-async def read_from_ws(uri):
+async def read_from_ws(uri: str):
     async with websockets.connect(uri) as ws:
         async for frame in ws:
             message = json.loads(frame)
             yield message
 
-async def read_from_file(file_path):
-    with open(file_path, mode="r", encoding="utf-8") as f:
+async def read_from_file(file_path: str):
+    with open(file_path, mode="r", encoding="utf-8") as f: # noqa: ASYNC230 (replay: não há outra tarefa)
         for line in f:
             message = json.loads(line)
             yield message
