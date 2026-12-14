@@ -1,5 +1,4 @@
 import asyncio
-import json
 import time
 from datetime import UTC, datetime
 
@@ -25,7 +24,10 @@ async def record(file: str):
                 if current_time >= end_time:
                     break
 
-                _ = f.write(json.dumps(frame, ensure_ascii=False) + "\n")
+                assert isinstance(frame, str), (
+                    f"O Jetstream mandou um frame {type(frame).__name__}, esperava str"
+                )
+                _ = f.write(frame + "\n")
                 counter += 1
 
                 if current_time >= print_interval:
