@@ -1,5 +1,6 @@
 import asyncio
 import json
+import time
 from datetime import UTC, datetime
 
 import websockets
@@ -8,26 +9,34 @@ URI = (
     "wss://jetstream.us-east.bsky.network/xrpc/network.bsky.jetstream.subscribeEvents"
     "?collections=app.bsky.feed.post&kinds=commit"
 )
-TOTAL = 20000
+DURATION_IN_SECONDS = 7200
+PRINT_INTERVAL_IN_SECONDS = 120
+
+
+async def record(file: str):
+    counter = 0
+    print_interval = time.monotonic()
+    end_time = time.monotonic() + DURATION_IN_SECONDS
+
+    async with websockets.connect(URI) as ws:
+        with open(file, "a", encoding="utf-8") as f:
+            async for frame in ws:
+                current_time = time.monotonic()
+                if current_time >= end_time:
+                    break
+
+                _ = f.write(json.dumps(frame, ensure_ascii=False) + "\n")
+                counter += 1
+
+                if current_time >= print_interval:
+                    print_interval += PRINT_INTERVAL_IN_SECONDS
+                    print(f"Progresso: {counter} events")
 
 
 def main():
     # Um arquivo novo por gravação, com a data e a hora (UTC) no nome
     file = f"data_sample/events_{datetime.now(UTC):%Y-%m-%dT%H%MZ}.jsonl"
-
-    async def record():
-        counter = TOTAL
-        async with websockets.connect(URI) as ws:
-            with open(file, "a", encoding="utf-8") as f:
-                async for frame in ws:
-                    message = json.loads(frame)
-                    f.write(json.dumps(message, ensure_ascii=False) + "\n")
-                    counter = counter - 1
-                    print(counter)
-                    if counter == 0:
-                        break
-
-    asyncio.run(record())
+    asyncio.run(record(file))
 
 
 if __name__ == "__main__":

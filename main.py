@@ -2,7 +2,7 @@ import asyncio
 import json
 import sys
 
-import websockets
+from websockets.asyncio.client import connect
 
 URI = (
     "wss://jetstream.us-east.bsky.network/xrpc/network.bsky.jetstream.subscribeEvents"
@@ -30,7 +30,7 @@ def process_message(message):
     print(post_link, langs)
 
 async def read_from_ws(uri: str):
-    async with websockets.connect(uri) as ws:
+    async with connect(uri) as ws:
         async for frame in ws:
             message = json.loads(frame)
             yield message
